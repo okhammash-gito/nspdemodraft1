@@ -265,7 +265,7 @@ export default function ProjectOwnerDashboard({ user }: ProjectOwnerDashboardPro
 
   if (loading) {
     return (
-      <AppShell>
+      <AppShell user={user}>
         <div className="flex items-center justify-center min-h-screen">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-nsp-blue"></div>
         </div>
@@ -274,7 +274,7 @@ export default function ProjectOwnerDashboard({ user }: ProjectOwnerDashboardPro
   }
 
   return (
-    <AppShell>
+    <AppShell user={user}>
       <div className="p-6 max-w-7xl mx-auto space-y-6">
         <div className="flex justify-between items-center">
           <div>

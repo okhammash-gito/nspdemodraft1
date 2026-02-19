@@ -106,7 +106,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <AppShell>
+      <AppShell user={profile}>
         <div className="flex items-center justify-center min-h-screen">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-nsp-blue"></div>
         </div>
@@ -116,7 +116,7 @@ export default function Dashboard() {
 
   if (!profile) {
     return (
-      <AppShell>
+      <AppShell user={null}>
         <div className="text-center py-12">
           <p className="text-gray-600">Unable to load user profile</p>
         </div>

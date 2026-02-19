@@ -17,6 +17,8 @@ import {
 import { NspButton } from '@/components/ui/nsp-components';
 import { PHASE_CONFIG } from '@/components/ui/nsp-components';
 import { supabase } from '@/integrations/supabase/client';
+import { registerDemoUsers } from '@/register-users';
+import { seedDemoData } from '@/lib/seedDemoData';
 
 const Landing: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -53,6 +55,30 @@ const Landing: React.FC = () => {
   const handleSSOSignIn = () => {
     // In production, this would redirect to Microsoft EntraID SAML
     alert('This would redirect to Microsoft EntraID SAML 2.0 authentication in production.');
+  };
+
+  const handleRegisterDemo = async () => {
+    setLoading(true);
+    try {
+      await registerDemoUsers();
+      alert('Demo users registered successfully! You can now log in with:\n\n• admin@nsp.ca / demo123\n• pm@nsp.ca / demo123\n• kam@nsp.ca / demo123\n• builder@acmeconstruction.com / demo123\n• contractor@example.com / demo123');
+    } catch (err: any) {
+      alert('Error registering demo users: ' + err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSeedData = async () => {
+    setLoading(true);
+    try {
+      await seedDemoData();
+      alert('Sample project data created successfully! The dashboards now have realistic project data.');
+    } catch (err: any) {
+      alert('Error creating sample data: ' + err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const phases = [
@@ -233,6 +259,22 @@ const Landing: React.FC = () => {
                           >
                             Register here
                           </Link>
+                        </div>
+                        <div className="pt-3 border-t border-gray-200">
+                          <button
+                            onClick={handleRegisterDemo}
+                            disabled={loading}
+                            className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm py-2 px-4 rounded font-medium transition-colors"
+                          >
+                            🚀 Create Demo Users
+                          </button>
+                          <button
+                            onClick={handleSeedData}
+                            disabled={loading}
+                            className="w-full bg-blue-100 hover:bg-blue-200 text-blue-700 text-sm py-2 px-4 rounded font-medium transition-colors"
+                          >
+                            📊 Create Sample Project Data
+                          </button>
                         </div>
                       </div>
                     </>

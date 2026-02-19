@@ -6,9 +6,9 @@ import {
   NspCard,
   NspButton,
   NspBadge,
-  NspInput,
-  NspTextarea,
-} from '@/components/ui/nsp-ui-library';
+} from '@/components/ui/nsp-components';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import {
   Select,
   SelectContent,
@@ -324,7 +324,7 @@ export default function WorkflowConfig() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium mb-1">Template Name</label>
-                <NspInput
+                <Input
                   value={newTemplate.name}
                   onChange={(e) => setNewTemplate({...newTemplate, name: e.target.value})}
                   placeholder="e.g., Initial Site Assessment"
@@ -349,7 +349,7 @@ export default function WorkflowConfig() {
 
               <div className="md:col-span-2">
                 <label className="block text-sm font-medium mb-1">Description</label>
-                <NspTextarea
+                <Textarea
                   value={newTemplate.description}
                   onChange={(e) => setNewTemplate({...newTemplate, description: e.target.value})}
                   placeholder="Brief description of the task..."
@@ -390,7 +390,7 @@ export default function WorkflowConfig() {
 
               <div>
                 <label className="block text-sm font-medium mb-1">Estimated Duration (days)</label>
-                <NspInput
+                <Input
                   type="number"
                   value={newTemplate.estimated_duration_days}
                   onChange={(e) => setNewTemplate({...newTemplate, estimated_duration_days: parseInt(e.target.value) || 7})}

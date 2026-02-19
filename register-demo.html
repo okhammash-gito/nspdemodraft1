@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Demo Users</title>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>Demo User Registration</h1>
+    <div id="status"></div>
+    <button onclick="registerAllUsers()">Register All Demo Users</button>
+    
+    <script>
+        const supabase = window.supabase.createClient(
+            'https://fqofvppptctzricrkvss.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxb2Z2cHBwdGN0enJpY3JrdnNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0MzU3MjgsImV4cCI6MjA4NzAxMTcyOH0.RTZzzZarlTwX-KHNYQiHL9Yp6EGXZBdEQLsZVVf-WsM'
+        );
+
+        const demoUsers = [
+            { email: 'admin@nsp.ca', password: 'demo123', name: 'System Administrator', type: 'internal', role: 'system_admin', company: 'Nova Scotia Power' },
+            { email: 'pm@nsp.ca', password: 'demo123', name: 'Project Manager', type: 'internal', role: 'project_manager', company: 'Nova Scotia Power' },
+            { email: 'kam@nsp.ca', password: 'demo123', name: 'Key Account Manager', type: 'internal', role: 'account_manager', company: 'Nova Scotia Power' },
+            { email: 'builder@acmeconstruction.com', password: 'demo123', name: 'Project Owner', type: 'external', role: 'project_owner', company: 'Acme Construction Ltd' },
+            { email: 'contractor@example.com', password: 'demo123', name: 'Project Contributor', type: 'external', role: 'project_contributor', company: 'Example Contractors Inc' }
+        ];
+
+        async function registerUser(user) {
+            const statusDiv = document.getElementById('status');
+            
+            try {
+                statusDiv.innerHTML += `<p>Registering ${user.email}...</p>`;
+                
+                const { data, error } = await supabase.auth.signUp({
+                    email: user.email,
+                    password: user.password,
+                });
+
+                if (error) {
+                    statusDiv.innerHTML += `<p style="color: red;">❌ ${user.email}: ${error.message}</p>`;
+                } else {
+                    statusDiv.innerHTML += `<p style="color: green;">✅ ${user.email} registered successfully</p>`;
+                    
+                    // Wait a bit then create profile
+                    setTimeout(async () => {
+                        try {
+                            const { error: profileError } = await supabase
+                                .from('nsp_user_profiles')
+                                .insert({
+                                    id: data.user?.id,
+                                    email: user.email,
+                                    full_name: user.name,
+                                    user_type: user.type,
+                                    portal_role: user.role,
+                                    company_name: user.company,
+                                    is_active: true
+                                });
+                            
+                            if (profileError) {
+                                statusDiv.innerHTML += `<p style="color: orange;">⚠️ Profile creation failed for ${user.email}: ${profileError.message}</p>`;
+                            } else {
+                                statusDiv.innerHTML += `<p style="color: green;">✅ Profile created for ${user.email}</p>`;
+                            }
+                        } catch (e) {
+                            statusDiv.innerHTML += `<p style="color: red;">❌ Profile error for ${user.email}: ${e.message}</p>`;
+                        }
+                    }, 1000);
+                }
+            } catch (e) {
+                statusDiv.innerHTML += `<p style="color: red;">❌ ${user.email}: ${e.message}</p>`;
+            }
+        }
+
+        async function registerAllUsers() {
+            document.getElementById('status').innerHTML = '<p>Starting registration process...</p>';
+            
+            for (const user of demoUsers) {
+                await registerUser(user);
+                await new Promise(resolve => setTimeout(resolve, 2000)); // Wait 2 seconds between registrations
+            }
+            
+            document.getElementById('status').innerHTML += '<p><strong>Registration process complete!</strong></p>';
+        }
+    </script>
+</body>
+</html>
