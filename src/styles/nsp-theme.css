@@ -1,0 +1,219 @@
+/* NSP Design System - Based on Official Brand Guidelines */
+
+:root {
+  /* NSP Brand Colors */
+  --nsp-dark-blue: #084272;
+  --nsp-main-blue: #005FAA;
+  --nsp-bright-blue: #00A3D8;
+  --nsp-light-blue: #E5F5FA;
+  
+  /* Secondary Colors */
+  --nsp-green-dark: #58A618;
+  --nsp-green-light: #84C344;
+  --nsp-yellow: #F2D450;
+  --nsp-yellow-light: #FFFFCC;
+  
+  /* Grays */
+  --nsp-gray-dark: #414042;
+  --nsp-gray-medium: #6B6B6D;
+  --nsp-gray-light: #D2D2D2;
+  
+  /* Special Blues */
+  --nsp-email-blue: #EEF6FA;
+  --nsp-web-blue: #E8F4F9;
+  --nsp-factsheet-blue: #D7EDFA;
+  
+  /* Typography Scale */
+  --nsp-text-xs: 0.75rem;
+  --nsp-text-sm: 0.875rem;
+  --nsp-text-base: 1rem;
+  --nsp-text-lg: 1.125rem;
+  --nsp-text-xl: 1.25rem;
+  --nsp-text-2xl: 1.5rem;
+  --nsp-text-3xl: 1.875rem;
+  --nsp-text-4xl: 2.25rem;
+  --nsp-text-5xl: 3rem;
+  
+  /* Line Heights */
+  --nsp-leading-tight: 1.25;
+  --nsp-leading-normal: 1.5;
+  --nsp-leading-relaxed: 1.75;
+  
+  /* Spacing Scale */
+  --nsp-space-1: 0.25rem;
+  --nsp-space-2: 0.5rem;
+  --nsp-space-3: 0.75rem;
+  --nsp-space-4: 1rem;
+  --nsp-space-5: 1.25rem;
+  --nsp-space-6: 1.5rem;
+  --nsp-space-8: 2rem;
+  --nsp-space-10: 2.5rem;
+  --nsp-space-12: 3rem;
+  --nsp-space-16: 4rem;
+  
+  /* Border Radius */
+  --nsp-radius-sm: 0.125rem;
+  --nsp-radius-md: 0.25rem;
+  --nsp-radius-lg: 0.5rem;
+  --nsp-radius-xl: 0.75rem;
+  --nsp-radius-2xl: 1rem;
+  --nsp-radius-full: 9999px;
+  
+  /* Shadows */
+  --nsp-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --nsp-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --nsp-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --nsp-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  
+  /* Transitions */
+  --nsp-transition-fast: 150ms ease-in-out;
+  --nsp-transition-normal: 250ms ease-in-out;
+  --nsp-transition-slow: 350ms ease-in-out;
+}
+
+/* Font Face Declarations */
+@font-face {
+  font-family: 'Interstate';
+  src: url('/fonts/InterstateLight.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Interstate';
+  src: url('/fonts/InterstateRegular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Interstate';
+  src: url('/fonts/InterstateBold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Calibri';
+  src: url('/fonts/calibri-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Base Typography */
+.nsp-font-interstate {
+  font-family: 'Interstate', 'Calibri', system-ui, sans-serif;
+}
+
+.nsp-font-calibri {
+  font-family: 'Calibri', system-ui, sans-serif;
+}
+
+/* Typography Classes */
+.nsp-heading-1 {
+  font-family: 'Interstate', 'Calibri', system-ui, sans-serif;
+  font-size: var(--nsp-text-4xl);
+  font-weight: 700;
+  line-height: var(--nsp-leading-tight);
+  color: var(--nsp-gray-dark);
+  text-transform: uppercase;
+}
+
+.nsp-heading-2 {
+  font-family: 'Interstate', 'Calibri', system-ui, sans-serif;
+  font-size: var(--nsp-text-3xl);
+  font-weight: 700;
+  line-height: var(--nsp-leading-tight);
+  color: var(--nsp-gray-dark);
+  text-transform: uppercase;
+}
+
+.nsp-heading-3 {
+  font-family: 'Interstate', 'Calibri', system-ui, sans-serif;
+  font-size: var(--nsp-text-2xl);
+  font-weight: 600;
+  line-height: var(--nsp-leading-tight);
+  color: var(--nsp-gray-dark);
+}
+
+.nsp-heading-4 {
+  font-family: 'Interstate', 'Calibri', system-ui, sans-serif;
+  font-size: var(--nsp-text-xl);
+  font-weight: 600;
+  line-height: var(--nsp-leading-tight);
+  color: var(--nsp-gray-dark);
+}
+
+.nsp-body {
+  font-family: 'Interstate', 'Calibri', system-ui, sans-serif;
+  font-size: var(--nsp-text-base);
+  font-weight: 400;
+  line-height: var(--nsp-leading-normal);
+  color: var(--nsp-gray-dark);
+}
+
+.nsp-body-small {
+  font-family: 'Interstate', 'Calibri', system-ui, sans-serif;
+  font-size: var(--nsp-text-sm);
+  font-weight: 400;
+  line-height: var(--nsp-leading-normal);
+  color: var(--nsp-gray-dark);
+}
+
+/* Utility Classes */
+.nsp-text-upper {
+  text-transform: uppercase;
+}
+
+.nsp-text-light {
+  font-weight: 300;
+}
+
+.nsp-text-regular {
+  font-weight: 400;
+}
+
+.nsp-text-bold {
+  font-weight: 700;
+}
+
+/* Color Utilities */
+.nsp-bg-dark-blue { background-color: var(--nsp-dark-blue); }
+.nsp-bg-main-blue { background-color: var(--nsp-main-blue); }
+.nsp-bg-bright-blue { background-color: var(--nsp-bright-blue); }
+.nsp-bg-light-blue { background-color: var(--nsp-light-blue); }
+
+.nsp-text-dark-blue { color: var(--nsp-dark-blue); }
+.nsp-text-main-blue { color: var(--nsp-main-blue); }
+.nsp-text-bright-blue { color: var(--nsp-bright-blue); }
+.nsp-text-white { color: #ffffff; }
+
+/* Component Specific Styles */
+.nsp-button-shadow {
+  box-shadow: var(--nsp-shadow-md);
+}
+
+.nsp-button-shadow:hover {
+  box-shadow: var(--nsp-shadow-lg);
+}
+
+.nsp-card-shadow {
+  box-shadow: var(--nsp-shadow-lg);
+}
+
+/* Transitions */
+.nsp-transition {
+  transition: all var(--nsp-transition-normal);
+}
+
+.nsp-transition-fast {
+  transition: all var(--nsp-transition-fast);
+}
+
+.nsp-transition-slow {
+  transition: all var(--nsp-transition-slow);
+}

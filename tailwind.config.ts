@@ -20,8 +20,10 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Open Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif'],
+				sans: ['Interstate', 'Calibri', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif'],
 				mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+				'interstate': ['Interstate', 'Calibri', 'system-ui', 'sans-serif'],
+				'calibri': ['Calibri', 'system-ui', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -29,14 +31,28 @@ export default {
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
-				pse: {
-					teal: '#006671',
-					tealDark: '#004d56',
-					tealLight: '#E7F5F7',
-					yellow: '#FFDC00',
-					yellowDark: '#B8A000',
-					yellowLight: '#FFF9CC',
-					gray: '#F1F5F9',
+				nsp: {
+					// Primary Blues from brand guide
+					'dark-blue': '#084272',     // C100 M68 Y8 K52
+					'main-blue': '#005FAA',     // C92 M68 Y0 K0  
+					'bright-blue': '#00A3D8',   // C73 M16 Y0 K0
+					'light-blue': '#E5F5FA',    // C27 M4 Y1 K1
+					
+					// Secondary Colors
+					'green-dark': '#58A618',    // C67 M0 Y98 K0
+					'green-light': '#84C344',   // C53 M0 Y96 K0
+					'yellow': '#F2D450',         // C7 M17 Y100 K0
+					'yellow-light': '#FFFFCC',   // C2 M0 Y30 K0
+					
+					// Grays
+					'gray-dark': '#414042',
+					'gray-medium': '#6B6B6D',
+					'gray-light': '#D2D2D2',
+					
+					// Email specific blues
+					'email-blue': '#EEF6FA',
+					'web-blue': '#E8F4F9',
+					'factsheet-blue': '#D7EDFA',
 				},
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
